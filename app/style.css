@@ -1,0 +1,51 @@
+.marqueeWrapper {
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.marquee {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: scroll 25s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Individual pill */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #f5f5f5;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Animation */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 📱 Mobile adjustments */
+@media (max-width: 768px) {
+  .pill {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .marquee {
+    animation-duration: 18s;
+  }
+}
