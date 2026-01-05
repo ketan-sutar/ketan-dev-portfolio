@@ -1,32 +1,37 @@
-import React from "react";
-import { MoveRight } from "lucide-react";
+"use client";
+import React, { useRef, useState } from "react";
+import Cursor from "./Curosor";
 
 const LastPage = () => {
-  return (
-    <section className="relative w-full h-screen overflow-hidden text-white">
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-orange-500 via-yellow-500 to-teal-600" />
+  const [isActive, setIsActive] = useState(false);
+  const sectionRef = useRef(null);
 
-      {/* Silhouette Overlay (optional image later) */}
+  return (
+    <section
+      ref={sectionRef}
+      className="relative w-full h-screen overflow-hidden text-white"
+    >
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-r from-orange-500 via-yellow-500 to-teal-600" />
       <div className="absolute inset-0 bg-black/60" />
 
-      {/* Big Outline Text */}
-      <h1
-        className="absolute inset-0 flex items-center justify-center text-[12vw] font-extrabold uppercase tracking-[-5px] select-none text-center pointer-events-none text-transparent"
-        style={{
-          WebkitTextStroke: "2px rgba(255,255,255,0.35)",
-        }}
+      {/* ✅ MASK WRAPPER */}
+      <div
+        onMouseEnter={() => setIsActive(true)}
+        onMouseLeave={() => setIsActive(false)}
+        className="masked-wrapper absolute inset-0 flex items-center justify-center"
       >
-        LET’S WORK
-        <br />
-        TOGETHER
-      </h1>
-
-      <div className="relative z-10 flex items-center justify-center h-full">
-        <button className="w-20 h-20 rounded-full bg-yellow-400 flex items-center justify-center text-black shadow-xl transition-transform duration-300 hover:scale-105">
-          <MoveRight size={45} strokeWidth={2.4} />
-        </button>
+        <h1
+          className="text-[10vw] font-extrabold uppercase text-center text-transparent"
+          style={{ WebkitTextStroke: "2px rgba(255,255,255,0.35)" }}
+        >
+          LET’S WORK
+          <br />
+          TOGETHER
+        </h1>
       </div>
+
+      <Cursor isActive={isActive} containerRef={sectionRef} />
     </section>
   );
 };
